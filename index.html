@@ -1,0 +1,202 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Happy Birthday Lintu 🪄</title>
+
+<link href="https://fonts.googleapis.com/css2?family=Cinzel:wght@600&display=swap" rel="stylesheet">
+
+<style>
+body {
+  margin: 0;
+  background: black;
+  color: gold;
+  font-family: 'Cinzel', serif;
+  text-align: center;
+  overflow: hidden;
+}
+
+/* Intro Screen */
+#intro {
+  position: fixed;
+  width: 100%;
+  height: 100%;
+  background: black;
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  flex-direction: column;
+  z-index: 10;
+}
+
+#intro h1 {
+  font-size: 28px;
+  animation: fade 2s infinite alternate;
+}
+
+@keyframes fade {
+  from {opacity: 0.3;}
+  to {opacity: 1;}
+}
+
+/* Stars */
+.stars {
+  position: fixed;
+  width: 100%;
+  height: 100%;
+  background: url("https://www.transparenttextures.com/patterns/stardust.png");
+  animation: moveStars 60s linear infinite;
+}
+
+@keyframes moveStars {
+  to {background-position: 1000px 1000px;}
+}
+
+/* Container */
+.container {
+  position: relative;
+  top: 8%;
+  opacity: 0;
+  transition: 1.5s;
+}
+
+/* Slideshow */
+.slideshow img {
+  width: 240px;
+  height: 320px;
+  border-radius: 20px;
+  border: 3px solid gold;
+  box-shadow: 0 0 25px gold;
+  position: absolute;
+  left: 50%;
+  transform: translateX(-50%);
+  opacity: 0;
+  transition: 1s;
+}
+
+.slideshow img.active {
+  opacity: 1;
+}
+
+/* Button */
+button {
+  background: gold;
+  padding: 12px 20px;
+  border-radius: 10px;
+  border: none;
+  cursor: pointer;
+}
+
+/* Magic */
+.magic {
+  display: none;
+  margin-top: 15px;
+}
+
+/* Hearts */
+.heart {
+  position: fixed;
+  animation: floatUp 5s linear infinite;
+}
+
+@keyframes floatUp {
+  from {transform: translateY(100vh);}
+  to {transform: translateY(-10vh);}
+}
+</style>
+</head>
+
+<body>
+
+<!-- INTRO -->
+<div id="intro">
+  <h1>✨ A Magical Surprise is Loading... ✨</h1>
+</div>
+
+<div class="stars"></div>
+
+<div class="container" id="main">
+
+  <h1>🎂 Happy Birthday Lintu 🪄</h1>
+
+  <!-- SLIDESHOW -->
+  <div class="slideshow">
+    <img src="photo1.jpg" class="active">
+    <img src="photo2.jpg">
+    <img src="photo3.jpg">
+  </div>
+
+  <p>
+    Dear Lintu,<br><br>
+    You are my magic ✨💛
+  </p>
+
+  <button onclick="showMagic()">Cast Spell ✨</button>
+
+  <div class="magic" id="magicText">
+    ⚡ You are the BEST person ever 💖
+  </div>
+
+</div>
+
+<!-- Music -->
+<audio id="music" loop>
+  <source src="https://www2.cs.uic.edu/~i101/SoundFiles/HappyBirthday.mid">
+</audio>
+
+<!-- Confetti -->
+<script src="https://cdn.jsdelivr.net/npm/canvas-confetti@1.6.0/dist/confetti.browser.min.js"></script>
+
+<script>
+/* Intro animation */
+setTimeout(() => {
+  document.getElementById("intro").style.display = "none";
+  document.getElementById("main").style.opacity = "1";
+  document.getElementById("music").play();
+}, 3000);
+
+/* Slideshow */
+let slides = document.querySelectorAll(".slideshow img");
+let index = 0;
+
+setInterval(() => {
+  slides[index].classList.remove("active");
+  index = (index + 1) % slides.length;
+  slides[index].classList.add("active");
+}, 2000);
+
+/* Magic */
+function showMagic() {
+  document.getElementById("magicText").style.display = "block";
+
+  // Fireworks finale
+  for (let i = 0; i < 10; i++) {
+    setTimeout(() => {
+      confetti({
+        particleCount: 200,
+        spread: 120,
+        origin: { x: Math.random(), y: Math.random() }
+      });
+    }, i * 300);
+  }
+
+  // Voice
+  let msg = new SpeechSynthesisUtterance("Happy Birthday Lintu. You are amazing!");
+  speechSynthesis.speak(msg);
+
+  // Hearts
+  setInterval(() => {
+    let heart = document.createElement("div");
+    heart.className = "heart";
+    heart.innerHTML = "💖";
+    heart.style.left = Math.random() * 100 + "vw";
+    heart.style.fontSize = "20px";
+    document.body.appendChild(heart);
+    setTimeout(()=>heart.remove(),5000);
+  }, 300);
+}
+</script>
+
+</body>
+</html>
